@@ -87,8 +87,10 @@ function App() {
     <div className="App">
       {user ? (
         <Dashboard user={user} onLogout={handleLogout} />
+      ) : showRegister ? (
+        <Register onRegister={handleRegister} onSwitchToLogin={switchToLogin} />
       ) : (
-        <Login onLogin={handleLogin} />
+        <Login onLogin={handleLogin} onSwitchToRegister={switchToRegister} />
       )}
     </div>
   );
