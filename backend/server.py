@@ -307,7 +307,7 @@ async def status_endpoint():
     }
 
 # Include the basic API router
-napp.include_router(api_router)
+app.include_router(api_router)
 
 # Define a function to setup routers after initialization
 async def setup_api_routes():
