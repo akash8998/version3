@@ -242,6 +242,10 @@ async def log_requests(request: Request, call_next):
 # Create API router with prefix
 api_router = APIRouter(prefix="/api")
 
+# Include all controller routers in API router (statically registered)
+# These controllers will be initialized during the lifespan startup
+# We need to register them here to be available from the start
+
 # Health check endpoints
 @api_router.get("/")
 async def root():
