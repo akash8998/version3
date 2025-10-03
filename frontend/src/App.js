@@ -47,13 +47,29 @@ function App() {
   const handleLogin = (loginData) => {
     console.log('Login successful:', loginData);
     setUser(loginData.user);
+    setShowRegister(false);
+  };
+
+  const handleRegister = (registerData) => {
+    console.log('Registration successful:', registerData);
+    // Registration successful message is already shown in Register component
+    // Will switch to login automatically after success
   };
 
   const handleLogout = () => {
     console.log('User logged out');
     setUser(null);
+    setShowRegister(false);
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+  };
+
+  const switchToRegister = () => {
+    setShowRegister(true);
+  };
+
+  const switchToLogin = () => {
+    setShowRegister(false);
   };
 
   if (loading) {
