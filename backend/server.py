@@ -113,15 +113,6 @@ async def lifespan(app: FastAPI):
         
         logger.info("✅ All controllers initialized successfully")
         
-        # Include routers
-        app.include_router(auth_controller.router)
-        app.include_router(user_controller.router)
-        app.include_router(vehicle_controller.router)
-        app.include_router(job_controller.router)
-        app.include_router(shop_controller.router)
-        
-        logger.info("✅ All API routes registered successfully")
-        
         # Create default admin user
         logger.info("Setting up default admin user...")
         await auth_service.create_default_admin()
