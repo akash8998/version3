@@ -287,20 +287,14 @@ async def status_endpoint():
 # Include the basic API router
 app.include_router(api_router)
 
-# Define a function to setup routers after initialization
-async def setup_api_routes():
-    \"\"\"Setup API routes after services are initialized\"\"\"
-    if auth_controller:
-        api_router.include_router(auth_controller.router, prefix=\"\")
-    if user_controller:
-        api_router.include_router(user_controller.router, prefix=\"\")
-    if vehicle_controller:
-        api_router.include_router(vehicle_controller.router, prefix=\"\")
-    if job_controller:
-        api_router.include_router(job_controller.router, prefix=\"\")
-    if shop_controller:
-        api_router.include_router(shop_controller.router, prefix=\"\")
-    logger.info("✅ All API routes registered successfully")
+# Include all controller routers in the API router
+logger.info("Registering API routes...")
+api_router.include_router(auth_controller.router, prefix=\"\")
+api_router.include_router(user_controller.router, prefix=\"\")
+api_router.include_router(vehicle_controller.router, prefix=\"\")
+api_router.include_router(job_controller.router, prefix=\"\")
+api_router.include_router(shop_controller.router, prefix=\"\")
+logger.info("✅ All API routes registered successfully")
 
 # Custom exception handler
 @app.exception_handler(Exception)
