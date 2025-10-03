@@ -97,8 +97,18 @@ const Login = ({ onLogin }) => {
             </button>
           </div>
           
-          <div className="text-xs text-gray-500 text-center">
-            <p>Default Admin Credentials:</p>
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={onSwitchToRegister}
+              className="text-indigo-600 hover:text-indigo-500 text-sm font-medium"
+            >
+              Don't have an account? Create one
+            </button>
+          </div>
+          
+          <div className="text-xs text-gray-500 text-center border-t pt-4">
+            <p className="font-medium">Default Admin Access:</p>
             <p>Email: admin@wefmcg.com</p>
             <p>Password: Admin</p>
           </div>
