@@ -87,55 +87,9 @@ async def lifespan(app: FastAPI):
     logger.info("=== WeFMCG APPLICATION STARTUP ===")
     
     try:
-        # Initialize database connection
-        logger.info(f"Connecting to MongoDB at: {mongo_url}")
-        global client, db
-        client = AsyncIOMotorClient(mongo_url)
-        db = client[db_name]
-        
         # Test database connection
         await client.admin.command('ping')
         logger.info("✅ Database connection established successfully")
-        
-        # Initialize collections
-        users_collection = db.users
-        roles_collection = db.roles
-        vehicles_collection = db.vehicles
-        drivers_collection = db.drivers
-        bookings_collection = db.bookings
-        candidates_collection = db.candidates
-        jobs_collection = db.job_postings
-        shops_collection = db.shops
-        feedback_collection = db.feedback
-        
-        logger.info("✅ Database collections initialized")
-        
-        # Initialize services
-        global auth_service, user_service, vehicle_service, job_service, shop_service
-        
-        logger.info("Initializing services...")
-        auth_service = AuthService(users_collection)
-        user_service = UserService(users_collection, roles_collection, auth_service)
-        vehicle_service = VehicleService(vehicles_collection, drivers_collection, bookings_collection)
-        job_service = JobService(candidates_collection, jobs_collection)
-        shop_service = ShopService(shops_collection, feedback_collection)
-        
-        logger.info("✅ All services initialized successfully")
-        
-        # Initialize controllers
-        global auth_controller, user_controller, vehicle_controller, job_controller, shop_controller
-        
-        logger.info("Initializing controllers...")
-        auth_controller = AuthController(auth_service)
-        user_controller = UserController(user_service, auth_controller)
-        vehicle_controller = VehicleController(vehicle_service, auth_controller)
-        job_controller = JobController(job_service, auth_controller)
-        shop_controller = ShopController(shop_service, auth_controller)
-        
-        logger.info("✅ All controllers initialized successfully")
-        
-        # Setup API routes
-        await setup_api_routes()
         
         # Create default admin user
         logger.info("Setting up default admin user...")
