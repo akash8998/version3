@@ -43,22 +43,43 @@ cors_origins = os.environ.get('CORS_ORIGINS', '*').split(',')
 logger.info(f"Starting WeFMCG Application with database: {db_name}")
 logger.info(f"CORS origins configured: {cors_origins}")
 
-# Global database client
-client = None
-db = None
+# Initialize database connection immediately
+logger.info(f"Connecting to MongoDB at: {mongo_url}")
+client = AsyncIOMotorClient(mongo_url)
+db = client[db_name]
 
-# Services and controllers
-auth_service = None
-user_service = None
-vehicle_service = None
-job_service = None
-shop_service = None
+# Initialize collections
+users_collection = db.users
+roles_collection = db.roles
+vehicles_collection = db.vehicles
+drivers_collection = db.drivers
+bookings_collection = db.bookings
+candidates_collection = db.candidates
+jobs_collection = db.job_postings
+shops_collection = db.shops
+feedback_collection = db.feedback
 
-auth_controller = None
-user_controller = None
-vehicle_controller = None
-job_controller = None
-shop_controller = None
+logger.info("✅ Database collections initialized")
+
+# Initialize services
+logger.info("Initializing services...")
+auth_service = AuthService(users_collection)
+user_service = UserService(users_collection, roles_collection, auth_service)
+vehicle_service = VehicleService(vehicles_collection, drivers_collection, bookings_collection)
+job_service = JobService(candidates_collection, jobs_collection)
+shop_service = ShopService(shops_collection, feedback_collection)
+
+logger.info("✅ All services initialized successfully")
+
+# Initialize controllers
+logger.info("Initializing controllers...")
+auth_controller = AuthController(auth_service)
+user_controller = UserController(user_service, auth_controller)
+vehicle_controller = VehicleController(vehicle_service, auth_controller)
+job_controller = JobController(job_service, auth_controller)
+shop_controller = ShopController(shop_service, auth_controller)
+
+logger.info("✅ All controllers initialized successfully")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
