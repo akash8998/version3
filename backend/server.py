@@ -322,7 +322,7 @@ async def setup_api_routes():
         api_router.include_router(job_controller.router, prefix=\"\")
     if shop_controller:
         api_router.include_router(shop_controller.router, prefix=\"\")
-    logger.info("✅ All API routes registered successfully\")
+    logger.info("✅ All API routes registered successfully")
 
 # Custom exception handler
 @app.exception_handler(Exception)
