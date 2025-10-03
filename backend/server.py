@@ -289,11 +289,11 @@ app.include_router(api_router)
 
 # Include all controller routers in the API router
 logger.info("Registering API routes...")
-api_router.include_router(auth_controller.router, prefix=\"\")
-api_router.include_router(user_controller.router, prefix=\"\")
-api_router.include_router(vehicle_controller.router, prefix=\"\")
-api_router.include_router(job_controller.router, prefix=\"\")
-api_router.include_router(shop_controller.router, prefix=\"\")
+api_router.include_router(auth_controller.router, prefix="")
+api_router.include_router(user_controller.router, prefix="")
+api_router.include_router(vehicle_controller.router, prefix="")
+api_router.include_router(job_controller.router, prefix="")
+api_router.include_router(shop_controller.router, prefix="")
 logger.info("✅ All API routes registered successfully")
 
 # Custom exception handler
